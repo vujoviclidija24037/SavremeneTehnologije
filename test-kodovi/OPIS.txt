@@ -1,0 +1,10 @@
+TESTNI KODOVI ZA FOODLOOP
+Otvori sliku na telefonu i uperi je u kameru (tab „Skeniraj QR"), ili je učitaj opcijom „Ili skeniraj sa fotografije".
+
+gs1-qr-coca-cola-rok-2027-03-31.png   GS1 Digital Link: proizvod iz Open Food Facts + rok 31.03.2027 + LOT
+gs1-element-string-rok-2026-12-05.png GS1 element string (01)(17)(10): rok 05.12.2026
+foodloop-qr-etiketa-supa.png          FoodLoop QR etiketa domaće hrane
+ean13-5449000000996-u-OFF-bazi.png    EAN-13 koji postoji u Open Food Facts bazi
+ean13-8606107940106-nema-u-OFF.png    EAN-13 koji ne postoji u OFF -> otvara formu i čuva u FoodLoop bazi
+fiskalni-racun-TEST-nije-pravi.png    Izmišljen račun (DEMO IKOF): aplikacija pročita PIB, datum i iznos,
+                                      a stavke se unose ručno. Za pravi test koristi pravi račun (do 90 dana).

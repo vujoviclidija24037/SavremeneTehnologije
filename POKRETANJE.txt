@@ -1,0 +1,21 @@
+FOODLOOP v12 — POKRETANJE
+
+1. Raspakuj cijeli ZIP u jedan folder.
+2. Mac: dvoklikni start_foodloop.command.
+   Ako macOS blokira skriptu, otvori Terminal u folderu i pokreni:
+      chmod +x start_foodloop.command
+      ./start_foodloop.command
+   Windows: dvoklikni start_foodloop.bat.
+3. Otvori se http://localhost:8000.
+4. U tabu „Skeniraj QR” klikni „Pokreni kameru” i dozvoli pristup kameri.
+
+VAŽNO:
+- Ne otvaraj index.html dvoklikom. file:// režim blokira kameru.
+- Kamera radi na localhost-u ili HTTPS-u.
+- Ako je dozvola ranije odbijena, u podešavanjima sajta dozvoli Camera.
+- Zatvori FaceTime/Zoom/Teams ako koriste kameru.
+- QR i barkod čitači su ugrađeni u index.html.
+- Fiskalni račun koristi server.py kao lokalni proxy ka servisu Poreske uprave.
+- Testni kodovi za probu skeniranja su u folderu test-kodovi (opis u OPIS.txt).
+- Proizvodi kojih nema u Open Food Facts bazi čuvaju se u data/foodloop-proizvodi.json (FoodLoop baza).
+- Sve izmjene (v11 i v12) opisane su u README.md. Firebase (prijava, sinhronizacija, push): UPUTSTVO_FIREBASE.md.

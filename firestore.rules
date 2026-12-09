@@ -1,0 +1,44 @@
+rules_version = '2';
+// FoodLoop — pravila pristupa za Cloud Firestore.
+// Kopirati u Firebase console → Firestore Database → Rules → Publish (UPUTSTVO_FIREBASE.md, korak 4).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+
+    // Lično stanje korisnika (ostava, događaji, poeni, push tokeni): čita i piše samo vlasnik.
+    match /users/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+
+    // Zajednička ostava. Kod (FL- + 10 nasumičnih znakova) dobija se samo preko QR poziva.
+    match /households/{code} {
+      function isMember() { return me() in resource.data.members; }
+      function onlyMembersChange() { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members']); }
+      allow read: if signedIn() && isMember();
+      allow create: if signedIn() && code.size() >= 13 && request.resource.data.members == [me()];
+      allow update: if signedIn() && (
+        // član mijenja namirnice i naziv, ali ne i spisak članova
+        (isMember() && request.resource.data.members == resource.data.members)
+        // pridruživanje preko QR koda: nečlan smije samo da doda sebe
+        || (!isMember() && onlyMembersChange()
+            && request.resource.data.members.toSet() == resource.data.members.toSet().union([me()].toSet()))
+        // izlazak: član smije samo da ukloni sebe
+        || (isMember() && onlyMembersChange()
+            && request.resource.data.members.toSet() == resource.data.members.toSet().difference([me()].toSet())));
+    }
+
+    // Razmjena viška: svi prijavljeni vide ponude; vlasnik upravlja svojom ponudom;
+    // drugi korisnik smije samo da je preuzme (dostupno → preuzeto, sa svojim uid-om).
+    match /offers/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == me() && request.resource.data.status == 'dostupno';
+      allow update: if signedIn() && (
+        resource.data.uid == me()
+        || (resource.data.status == 'dostupno' && request.resource.data.status == 'preuzeto'
+            && request.resource.data.takenBy == me()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'takenBy', 'takenByName', 'takenAt'])));
+      allow delete: if signedIn() && resource.data.uid == me();
+    }
+  }
+}
