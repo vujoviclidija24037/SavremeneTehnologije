@@ -1,0 +1,20 @@
+# FoodLoop — dnevni push podsjetnik "troši prvo" (radi i kad je aplikacija zatvorena).
+# Pokreće se svaki dan u 07:17 UTC (08:17 po crnogorskom zimskom vremenu) ili ručno (Actions → Run workflow).
+# Potrebna je tajna FIREBASE_SERVICE_ACCOUNT (Settings → Secrets and variables → Actions), vidi UPUTSTVO_FIREBASE.md.
+name: FoodLoop podsjetnici
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+jobs:
+  posalji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - run: python tools/posalji_podsjetnike.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
